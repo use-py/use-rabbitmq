@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [ "3.8", "3.10" ]  # 减少测试版本，只保留最低和较新版本
+        python-version: [ "3.10" ]  # 只保留最低支持版本
     runs-on: ubuntu-latest
     services:
       rabbitmq:
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4  # 使用最新版本
       
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4  # 使用最新版本
+        uses: actions/setup-python@v5  # 使用最新版本
         with:
           python-version: ${{ matrix.python-version }}
           
