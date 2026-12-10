@@ -4,12 +4,16 @@ version = "0.2.8"
 description = ""
 authors = ["miclon <jcnd@163.com>"]
 readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
 packages = [
     { include = 'use_rabbitmq', from = 'src' }
 ]
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 amqpstorm = "^2.10.8"
 
 [tool.poetry.group.test.dependencies]
