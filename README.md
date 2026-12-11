@@ -23,6 +23,16 @@
 - **修复连接泄漏问题**，确保生产环境稳定性
 - 支持上下文管理器，自动资源清理
 
+## AI Skill
+
+如果使用 AI agent 接入本库，可安装对应 Skill：
+
+```bash
+npx skills add use-py/use-rabbitmq --skill use-rabbitmq
+```
+
+Agent 会按照 `SKILL.md` 快速了解当前 API、参数边界和无 broker 验证方式。
+
 ## 安装
 
 ```bash
