@@ -7,7 +7,7 @@ description: "当需要用 use-rabbitmq 连接 RabbitMQ、发送到队列、声�
 
 # use-rabbitmq
 
-基准版本：**use-rabbitmq 0.3.0**（2026-12-14 的 `main` 声明 0.3.0）。Python 下限 **3.11**。
+基准版本：**use-rabbitmq 0.3.1**（2026-12-14 的 `main` 声明 0.3.1）。Python 下限 **3.11**。
 本文件以仓库 `src/use_rabbitmq/__init__.py`、`pyproject.toml`、`tests/` 和 README 为准。包只提供同步 AMQPStorm 集成；下文默认不依赖真实 broker，涉及 broker 的示例需先完成队列和凭据准备。
 
 ## When to use / When not to use
@@ -35,7 +35,7 @@ pip install use-rabbitmq
 poetry add use-rabbitmq
 ```
 
-预期：`importlib.metadata.version("use-rabbitmq")` 显示 `0.3.0`。包没有 extras；唯一运行时依赖是 `amqpstorm>=2.10.8,<3.0.0`。
+预期：`importlib.metadata.version("use-rabbitmq")` 显示 `0.3.1`。包没有 extras；唯一运行时依赖是 `amqpstorm>=2.10.8,<3.0.0`。
 
 | 依赖 | 版本约束 | 用途 |
 | --- | --- | --- |
@@ -315,7 +315,7 @@ missing = [name for name in REQUIRED if not hasattr(use_rabbitmq, name)]
 assert not missing, f"missing: {missing}"
 assert use_rabbitmq.useRabbitMQ is use_rabbitmq.RabbitMQStore
 assert use_rabbitmq.useRabbitListener is use_rabbitmq.RabbitListener
-assert importlib.metadata.version("use-rabbitmq") == "0.3.0"
+assert importlib.metadata.version("use-rabbitmq") == "0.3.1"
 assert importlib.metadata.requires("use-rabbitmq") == ["amqpstorm (>=2.10.8,<3.0.0)"]
 print(f"public API OK: {len(REQUIRED)} names")
 ```
@@ -397,9 +397,9 @@ if __name__ == "__main__":
 
 ## Version & compatibility
 
-- **基准**：`use-rabbitmq 0.3.0`（2026-12-14 main commit `a9fbf1e`）；PyPI 元数据 `Requires-Python >=3.11,<4.0`、License MIT。
+- **基准**：`use-rabbitmq 0.3.1`（2026-12-14 main commit `f311676`）；PyPI 元数据 `Requires-Python >=3.11,<4.0`、License MIT。
 - **Python 边界**：当前 main 和 CI 只覆盖 Python 3.11；不要按 README 或 PyPI 旧版假设 3.8/3.9 支持。
 - **AMQPStorm 边界**：约束为 `>=2.10.8,<3.0.0`；本文件在隔离 venv 中实际安装了 `amqpstorm 2.11.1`。
-- **0.x API 稳定性**：项目仍是 0.x，minor/patch 升级可能调整行为；建议约束为 `use-rabbitmq>=0.3.0,<0.4`。
+- **0.x API 稳定性**：项目仍是 0.x，minor/patch 升级可能调整行为；建议约束为 `use-rabbitmq>=0.3.1,<0.4`。
 - **打包边界**：wheel 只包含 `use_rabbitmq/` 包；`skills/use-rabbitmq/SKILL.md` 不进入 wheel。
 - **异步风险**：包依赖 AMQPStorm 同步客户端；不要在 asyncio 事件循环中阻塞调用 `send()` 或启动消费的线程外逻辑，必要时使用 worker/process/thread 池并显式管理停机。
