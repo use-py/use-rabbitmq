@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "use-rabbitmq"
 version = "0.3.0"
-description = ""
+description = "A stable, synchronous RabbitMQ connector with automatic reconnection, publisher confirms, multi-channel support, and a decorator-based consumer API."
 authors = ["miclon <jcnd@163.com>"]
 license = "MIT"
 readme = "README.md"
